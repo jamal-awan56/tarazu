@@ -151,7 +151,7 @@ python3 ../tarazu/scripts/tarazu_compare.py \
   ur=tarazu_kill_ur_t1,tarazu_kill_ur_t2
 ```
 
-The pilot itself ran at commit `033bf082` with pack versions `ur` v0 / `ur-Latn` v1. Model outputs are not deterministic, so a rerun will not reproduce the exact pass counts. `results/per_task_rewards.csv` and `results/failure_labels.csv` reproduce every number in this report.
+The pilot itself ran at commit `033bf082` with pack versions `ur` v0 / `ur-Latn` v1. Model outputs are not deterministic, so a rerun will not reproduce the exact pass counts. `results/per_task_rewards.csv` reproduces every pass count, drop and p-value in this report; `results/failure_labels.csv` records the attribution of each of the 66 failures (per-failure notes are not published).
 
 ## 12. Next steps
 
