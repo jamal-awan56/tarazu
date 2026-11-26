@@ -1,0 +1,64 @@
+diff --git a/data/tau2/multilingual/migration_manifest.json b/data/tau2/multilingual/migration_manifest.json
+index 83311e9..ac2e602 100644
+--- a/data/tau2/multilingual/migration_manifest.json
++++ b/data/tau2/multilingual/migration_manifest.json
+@@ -114,6 +114,46 @@
+       "sha256": "ec0130b2285e582ea75d824f1735f872e7900b0623a30f76f8c3735112ccfd8b",
+       "transform": "factory normal-auth-v1 + reviewed-identities-v2; frozen canonical task order, normal phone authentication, deterministic alternating male/female caller identities, and unchanged evaluation criteria"
+     },
++    {
++      "path": "data/tau2/multilingual/ur-Latn/README.md",
++      "sha256": "dcffd8b609b780a3be5ed95d1f6e7c7c666c63dd9f1e39c415795223ed3b8276",
++      "transform": "submission README per docs/language-submission-template.md"
++    },
++    {
++      "path": "data/tau2/multilingual/ur-Latn/pack.yaml",
++      "sha256": "7fd878578814038424133d2cf3b29543e906cc242f45ae659f45a7cc8961fdea",
++      "transform": "tarazu hand-written text-only pack (no voice section); canonical telecom scenario (canonical_scenario: true); native review round 1 (2026-11-06); English guidance reworded mode-neutrally (2026-11-19)"
++    },
++    {
++      "path": "data/tau2/multilingual/ur-Latn/telecom_metadata_ur-Latn.json",
++      "sha256": "501bebc880923b004bdbf32bac1cf9025bd6870d2fdc6dba612237fe8d6d4fb6",
++      "transform": "telecom task metadata shared by ur and ur-Latn; canonical telecom scenario (canonical_scenario: true)"
++    },
++    {
++      "path": "data/tau2/multilingual/ur-Latn/telecom_tasks_ur-Latn.json",
++      "sha256": "e0e83ebc389bf561901f38b4e60522a16ebace8428d1f2b0dbae50921a249875",
++      "transform": "telecom tasks file shared by ur and ur-Latn; canonical telecom scenario (canonical_scenario: true)"
++    },
++    {
++      "path": "data/tau2/multilingual/ur/README.md",
++      "sha256": "133f8ddc0cce47577bc3bb5efa495cfca351117bacb15226bb25120d98e16070",
++      "transform": "submission README per docs/language-submission-template.md"
++    },
++    {
++      "path": "data/tau2/multilingual/ur/pack.yaml",
++      "sha256": "7cac51e079382a3c62fa822f8f2ea61d78afe3dfc5b9ec2db7112f57e532e63f",
++      "transform": "tarazu hand-written text-only pack (no voice section); canonical telecom scenario (canonical_scenario: true); native review round 1 (2026-11-06); English guidance reworded mode-neutrally (2026-11-19)"
++    },
++    {
++      "path": "data/tau2/multilingual/ur/telecom_metadata_ur.json",
++      "sha256": "501bebc880923b004bdbf32bac1cf9025bd6870d2fdc6dba612237fe8d6d4fb6",
++      "transform": "telecom task metadata shared by ur and ur-Latn; canonical telecom scenario (canonical_scenario: true)"
++    },
++    {
++      "path": "data/tau2/multilingual/ur/telecom_tasks_ur.json",
++      "sha256": "e0e83ebc389bf561901f38b4e60522a16ebace8428d1f2b0dbae50921a249875",
++      "transform": "telecom tasks file shared by ur and ur-Latn; canonical telecom scenario (canonical_scenario: true)"
++    },
+     {
+       "path": "data/tau2/multilingual/zh/airline_metadata_zh.json",
+       "sha256": "d13c227ae02d3f6e463eb02165b81b98f77d3d933e4e135c4240b3518bf4601d",
+diff --git a/tests/test_multilingual/test_pack_runtime_contracts.py b/tests/test_multilingual/test_pack_runtime_contracts.py
+index 2143b50..dbf622f 100644
+--- a/tests/test_multilingual/test_pack_runtime_contracts.py
++++ b/tests/test_multilingual/test_pack_runtime_contracts.py
+@@ -80,6 +80,8 @@ def test_text_calls_record_no_backchannel_settings():
+ @pytest.mark.parametrize("language", list_languages())
+ def test_domain_owned_callers_use_the_canonical_persona_continuers(language):
+     pack = load_pack(language)
++    if pack.voice is None:
++        pytest.skip(f"{language} is a text-only pack (no voice section)")
+     settings = default_backchannel_settings(language)
+     canonical = pack.personas[sorted(pack.personas)[0]]
+     assert settings.phrases == canonical.voice.backchannel_phrases
