@@ -1,0 +1,18 @@
+Tarazu
+Copyright (c) 2026 Malik Jamal Mehboob
+
+Licensing in this repository
+- packs/, patches/, protocol/, results/, report/ and all documentation:
+  MIT License (see LICENSE).
+- scripts/: Apache License 2.0 (see LICENSE-SCRIPTS).
+
+Third-party content
+- The task and metadata files in packs/ur/ and packs/ur-Latn/ use the canonical
+  telecom tasks and scenario of tau2-bench, and patches/tau2-bench-c06b07d.patch
+  modifies two tau2-bench files. tau2-bench is developed by Sierra
+  (https://github.com/sierra-research/tau2-bench) and released under the MIT
+  License. Its licence text and copyright notice are reproduced in
+  LICENSE-TAU2BENCH.
+- The pilot runs used Google Gemini models through the Gemini API. No model
+  weights or model outputs other than the derived per-task rewards and failure
+  labels in results/ are included.

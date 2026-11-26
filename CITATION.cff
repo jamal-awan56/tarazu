@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these language packs or the pilot results, please cite them as below."
+title: "Tarazu: Urdu and Roman Urdu language packs for tau2-bench, with a pre-registered pilot"
+authors:
+  - family-names: "Mehboob"
+    given-names: "Malik Jamal"
+version: "0.1.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/jamal-awan56/tarazu"
+keywords:
+  - Urdu
+  - Roman Urdu
+  - tau2-bench
+  - AI agents
+  - multilingual evaluation
+  - customer service
