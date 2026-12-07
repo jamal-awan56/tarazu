@@ -27,7 +27,6 @@ Pakistani Urdu speakers write in two scripts: Urdu (Perso-Arabic, Nastaliq) scri
 | [SEATauBench](https://arxiv.org/abs/2606.28715) | τ² in five Southeast Asian languages | Different languages |
 | [Script Gap](https://arxiv.org/abs/2512.10780) | Romanized vs native script, Indian languages, classification | Single-turn; found romanized text did worse, the opposite direction to this pilot |
 | [UrduBench](https://arxiv.org/abs/2601.21000) | Urdu reasoning benchmark | Not agentic, no tool use |
-| hinglish-caller-bench | Simulated Indian callers vs service agents | Hindi, not Urdu |
 
 Upstream search: no Urdu or Roman Urdu τ²-bench pack, open or merged, was found on 16, 18, 22 and 23 Nov 2026 or on the day of publication. The packs were proposed upstream in sierra-research/tau2-bench#766.
 
@@ -142,7 +141,8 @@ uv run tau2 run --language ur --domain telecom --task-ids "${IDS[@]}" \
   --num-trials 1 --max-concurrency 1 --retry-delay 60 --communicate-scorer substring \
   --verbose-logs --auto-resume --save-to tarazu_kill_ur_t1
 # Trial 2: same command with --seed 301 --save-to tarazu_kill_ur_t2
-# Repeat with --language en and --language ur-Latn.
+# Repeat for English (--language en, --save-to tarazu_kill_en_t1 / _t2)
+# and Roman Urdu (--language ur-Latn, --save-to tarazu_kill_urlatn_t1 / _t2).
 
 # 4. Analysis
 python3 ../tarazu/scripts/tarazu_compare.py \
