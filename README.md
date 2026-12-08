@@ -2,6 +2,8 @@
 
 *Weighing AI agents in the languages Pakistan actually writes.*
 
+AI customer-service agents in Pakistan already talk to customers who write in Urdu script or in Roman Urdu (Urdu typed in Latin letters). Tarazu measures whether such an agent still resolves the customer's problem when the conversation moves from English to either script, using the same tasks in all three. It is built on τ²-bench, Sierra's open benchmark in which an AI agent uses tools to solve a simulated customer's problem. In a small pilot on telecom tasks, one small agent model solved 57.5% of conversations in English, 45.0% in Roman Urdu and 32.5% in Urdu script; read the caveats below before quoting these numbers.
+
 Tarazu provides two text-only language packs for Sierra's [τ²-bench](https://github.com/sierra-research/tau2-bench), so the same customer-service tasks can be run in **Urdu script** (`ur`) and **Roman Urdu** (`ur-Latn`, Urdu typed in Latin letters) as well as English. It also includes a small pre-registered pilot that compares one agent across the three.
 
 This repository is the open benchmark only: packs, protocol, scripts, derived results and an honest report.
@@ -18,7 +20,9 @@ This repository is the open benchmark only: packs, protocol, scripts, derived re
 |---|---|---|---|---|
 | English | 23/40 (57.5%) | — | — | baseline |
 | Roman Urdu (`ur-Latn`) | 18/40 (45.0%) | 12.5 pt | 0.152 | INCONCLUSIVE |
-| Urdu script (`ur`) | 13/40 (32.5%) | 25.0 pt | 0.031 | STRONG GO |
+| Urdu script (`ur`) | 13/40 (32.5%) | 25.0 pt | 0.031 | STRONG GO¹ |
+
+¹ STRONG GO is the project's pre-registered decision label (pooled drop ≥ 20 points, one-sided p < 0.05, at least half of the extra failures agent-fault). It means "worth continuing", not a general claim about Urdu. With a Bonferroni correction for the two Urdu comparisons (threshold 0.025), p = 0.031 does not pass.
 
 **Read these caveats before quoting any number:**
 
@@ -32,6 +36,8 @@ This repository is the open benchmark only: packs, protocol, scripts, derived re
 Details: [`report/pilot_report.md`](report/pilot_report.md) · numbers: [`results/summary.md`](results/summary.md).
 
 ## Install
+
+> **Which commit?** Install and run on τ²-bench `c06b07d`: the packs and patch are built for it, and this install was tested from a fresh clone on 7 Dec 2026. The published pilot numbers were produced earlier, at `033bf082`, with pack revisions `ur` v0 / `ur-Latn` v1; the released packs differ only in English guidance text and have the same scenario digest. A rerun on `c06b07d` will not reproduce the exact pilot counts, because model outputs are not deterministic.
 
 Requires [uv](https://docs.astral.sh/uv/) and git.
 
@@ -58,13 +64,20 @@ Needs a Gemini API key (`GEMINI_API_KEY` in `.env` inside `tau2-bench`). The pil
 ```sh
 cp ../tarazu/protocol/tarazu_kill20.json .
 mapfile -t IDS < <(python3 -c "import json; print('\n'.join(json.load(open('tarazu_kill20.json'))))")
+# Trial 1 (seed 300, the tau2 default)
 for L in en ur-Latn ur; do
   uv run tau2 run --language "$L" --domain telecom --task-ids "${IDS[@]}" \
     --agent-llm gemini/gemini-3.5-flash-lite --user-llm gemini/gemini-3.1-flash-lite \
     --num-trials 1 --max-concurrency 1 --retry-delay 60 --communicate-scorer substring \
     --verbose-logs --auto-resume --save-to "my_${L}_t1"
 done
-# Trial 2: the same loop with --seed 301 and --save-to "my_${L}_t2"
+# Trial 2 (seed 301; the pilot ran trial 2 in reverse order)
+for L in ur ur-Latn en; do
+  uv run tau2 run --language "$L" --domain telecom --task-ids "${IDS[@]}" \
+    --agent-llm gemini/gemini-3.5-flash-lite --user-llm gemini/gemini-3.1-flash-lite \
+    --num-trials 1 --max-concurrency 1 --retry-delay 60 --communicate-scorer substring \
+    --verbose-logs --auto-resume --seed 301 --save-to "my_${L}_t2"
+done
 python3 ../tarazu/scripts/tarazu_compare.py en=my_en_t1,my_en_t2 ur-Latn=my_ur-Latn_t1,my_ur-Latn_t2 ur=my_ur_t1,my_ur_t2
 ```
 
